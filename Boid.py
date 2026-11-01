@@ -7,20 +7,20 @@ class Boid:
     def __init__(self):
         self.position = np.array([0.0, 0.0])
         self.velocity = np.array([0.0, 0.0])
-        self.color = (255, 255, 255)  # White color for drawing
+        self.color = (255, 255, 255)
 
 
 class Flock:
 
-    def __init__(self, boids: list[Boid], border_upper_left: tuple[int, int] = (-60, -60), border_lower_right: tuple[int, int] = (1980, 1140)):
+    def __init__(self, boids: list[Boid], border_upper_left: tuple[int, int] = (-20, -20), border_lower_right: tuple[int, int] = (1220, 820)):
         self.boids = boids
         self.boid_max_speed = 10
         self.boid_min_speed = 1
         self.neighbourhood_radius = 60
         self.neighbourhood_angle = 360
         self.steer_towards_center_factor = 0.05
-        self.personal_space_distance = 30
-        self.separation_factor = 0.2
+        self.personal_space_distance = 80
+        self.separation_factor = 0.6
         self.alightment_factor = 0.1
 
         self.border_uppper_left = np.array(border_upper_left)
@@ -170,9 +170,9 @@ class Flock:
 
         return bounds_separation_vector * self.separation_factor
 
-    def update_boid(self, boid):
-
-        neighbourhood = self.get_neighbours(boid)
+    def update_boid(self, boid, target_position=None):
+        neighbourhood = self.get_neighbours(boid) 
+        # neighbourhood = self.boids
 
         separation = self.separation_rule(
             boid,
@@ -191,14 +191,27 @@ class Flock:
 
         within_bounds = self.within_bounds_rule(boid)
 
-        boid.velocity += (
+        # Normal flocking behavior.
+        acceleration = (
             separation
             + alignment
             + cohesion
             + within_bounds
         )
 
+        # Optional attraction toward the hand.
+        if target_position is not None:
+            direction = target_position - boid.position
+            distance = np.linalg.norm(direction)
+
+            if distance > 1e-6:
+                follow_strength = 0.8
+                acceleration += (
+                    direction / distance
+                ) * follow_strength
+
+        boid.velocity += acceleration
+
         self.limit_speed(boid)
 
         boid.position += boid.velocity
-
