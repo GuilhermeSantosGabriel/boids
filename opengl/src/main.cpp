@@ -118,7 +118,10 @@ int main()
         std::string(BOIDS_ASSET_DIR) + "/textures/coastal_fish_107.png",
     };
     schools[4].scale = 1.3f;
-    schools[4].maxSpeed = 4.5f;
+    schools[4].maxSpeed = 8.0f;
+    schools[4].personalSpace = 0.9f;
+    //sardines can have a lot more sardines with them
+    schools[4].neighborRadius = 5.0;
 
     schools[5].name = "uhh2";
     schools[5].textures = {
@@ -143,7 +146,7 @@ int main()
     schools[7].textures = {
         std::string(BOIDS_ASSET_DIR) + "/textures/coastal_fish_68.png",
     };
-    schools[7].scale = 4.5f;
+    schools[7].scale = 6.5f;
     schools[7].personalSpace = 2.0f;
     schools[7].minSpeed = 3.0f;
     schools[7].maxSpeed = 6.0f;
@@ -155,7 +158,7 @@ int main()
     schools[1].count = 150; // Blue
     schools[2].count = 100; // Yellow
     schools[3].count = 90;  // Green
-    schools[4].count = 50;   // Uhh
+    schools[4].count = 100;   // Uhh
     schools[5].count = 50;   // Uhh2
     schools[6].count = 2;   // Swordfish
     schools[7].count = 2;   // Shark
@@ -222,7 +225,7 @@ int main()
             gCamera = &camera;
 
             // Create and configure the simulation.
-            BoidSimulation simulation(600, schools);
+            BoidSimulation simulation(644, schools);
 
             // The renderer loads all textures belonging to all schools.
             BackgroundRenderer backgroundRenderer;
