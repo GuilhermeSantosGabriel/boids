@@ -1,0 +1,3 @@
+/home/gui/Documents/boids/opengl/build/CMakeFiles/boids-aquarium.dir
+/home/gui/Documents/boids/opengl/build/CMakeFiles/edit_cache.dir
+/home/gui/Documents/boids/opengl/build/CMakeFiles/rebuild_cache.dir
