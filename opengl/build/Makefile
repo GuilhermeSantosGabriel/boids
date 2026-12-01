@@ -129,6 +129,126 @@ boids-aquarium/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/build
 .PHONY : boids-aquarium/fast
 
+src/AquariumRenderer.o: src/AquariumRenderer.cpp.o
+.PHONY : src/AquariumRenderer.o
+
+# target to build an object file
+src/AquariumRenderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o
+.PHONY : src/AquariumRenderer.cpp.o
+
+src/AquariumRenderer.i: src/AquariumRenderer.cpp.i
+.PHONY : src/AquariumRenderer.i
+
+# target to preprocess a source file
+src/AquariumRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.i
+.PHONY : src/AquariumRenderer.cpp.i
+
+src/AquariumRenderer.s: src/AquariumRenderer.cpp.s
+.PHONY : src/AquariumRenderer.s
+
+# target to generate assembly for a file
+src/AquariumRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.s
+.PHONY : src/AquariumRenderer.cpp.s
+
+src/BoidSimulation.o: src/BoidSimulation.cpp.o
+.PHONY : src/BoidSimulation.o
+
+# target to build an object file
+src/BoidSimulation.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o
+.PHONY : src/BoidSimulation.cpp.o
+
+src/BoidSimulation.i: src/BoidSimulation.cpp.i
+.PHONY : src/BoidSimulation.i
+
+# target to preprocess a source file
+src/BoidSimulation.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.i
+.PHONY : src/BoidSimulation.cpp.i
+
+src/BoidSimulation.s: src/BoidSimulation.cpp.s
+.PHONY : src/BoidSimulation.s
+
+# target to generate assembly for a file
+src/BoidSimulation.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.s
+.PHONY : src/BoidSimulation.cpp.s
+
+src/Camera.o: src/Camera.cpp.o
+.PHONY : src/Camera.o
+
+# target to build an object file
+src/Camera.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o
+.PHONY : src/Camera.cpp.o
+
+src/Camera.i: src/Camera.cpp.i
+.PHONY : src/Camera.i
+
+# target to preprocess a source file
+src/Camera.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/Camera.cpp.i
+.PHONY : src/Camera.cpp.i
+
+src/Camera.s: src/Camera.cpp.s
+.PHONY : src/Camera.s
+
+# target to generate assembly for a file
+src/Camera.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/Camera.cpp.s
+.PHONY : src/Camera.cpp.s
+
+src/FishRenderer.o: src/FishRenderer.cpp.o
+.PHONY : src/FishRenderer.o
+
+# target to build an object file
+src/FishRenderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o
+.PHONY : src/FishRenderer.cpp.o
+
+src/FishRenderer.i: src/FishRenderer.cpp.i
+.PHONY : src/FishRenderer.i
+
+# target to preprocess a source file
+src/FishRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.i
+.PHONY : src/FishRenderer.cpp.i
+
+src/FishRenderer.s: src/FishRenderer.cpp.s
+.PHONY : src/FishRenderer.s
+
+# target to generate assembly for a file
+src/FishRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.s
+.PHONY : src/FishRenderer.cpp.s
+
+src/Shader.o: src/Shader.cpp.o
+.PHONY : src/Shader.o
+
+# target to build an object file
+src/Shader.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o
+.PHONY : src/Shader.cpp.o
+
+src/Shader.i: src/Shader.cpp.i
+.PHONY : src/Shader.i
+
+# target to preprocess a source file
+src/Shader.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/Shader.cpp.i
+.PHONY : src/Shader.cpp.i
+
+src/Shader.s: src/Shader.cpp.s
+.PHONY : src/Shader.s
+
+# target to generate assembly for a file
+src/Shader.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/Shader.cpp.s
+.PHONY : src/Shader.cpp.s
+
 src/glad.o: src/glad.c.o
 .PHONY : src/glad.o
 
@@ -177,6 +297,30 @@ src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
 
+src/stb_image.o: src/stb_image.cpp.o
+.PHONY : src/stb_image.o
+
+# target to build an object file
+src/stb_image.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o
+.PHONY : src/stb_image.cpp.o
+
+src/stb_image.i: src/stb_image.cpp.i
+.PHONY : src/stb_image.i
+
+# target to preprocess a source file
+src/stb_image.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.i
+.PHONY : src/stb_image.cpp.i
+
+src/stb_image.s: src/stb_image.cpp.s
+.PHONY : src/stb_image.s
+
+# target to generate assembly for a file
+src/stb_image.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.s
+.PHONY : src/stb_image.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -186,12 +330,30 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... boids-aquarium"
+	@echo "... src/AquariumRenderer.o"
+	@echo "... src/AquariumRenderer.i"
+	@echo "... src/AquariumRenderer.s"
+	@echo "... src/BoidSimulation.o"
+	@echo "... src/BoidSimulation.i"
+	@echo "... src/BoidSimulation.s"
+	@echo "... src/Camera.o"
+	@echo "... src/Camera.i"
+	@echo "... src/Camera.s"
+	@echo "... src/FishRenderer.o"
+	@echo "... src/FishRenderer.i"
+	@echo "... src/FishRenderer.s"
+	@echo "... src/Shader.o"
+	@echo "... src/Shader.i"
+	@echo "... src/Shader.s"
 	@echo "... src/glad.o"
 	@echo "... src/glad.i"
 	@echo "... src/glad.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/stb_image.o"
+	@echo "... src/stb_image.i"
+	@echo "... src/stb_image.s"
 .PHONY : help
 
 

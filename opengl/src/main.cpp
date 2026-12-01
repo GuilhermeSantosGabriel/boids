@@ -2,174 +2,344 @@
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 
+#include "AquariumRenderer.hpp"
+#include "BoidSimulation.hpp"
+#include "Camera.hpp"
+#include "FishRenderer.hpp"
+
+#include <algorithm>
 #include <iostream>
+#include <vector>
+#include <string>
 
 namespace {
-constexpr int WINDOW_WIDTH = 960;
-constexpr int WINDOW_HEIGHT = 720;
+constexpr int WINDOW_WIDTH = 1280;
+constexpr int WINDOW_HEIGHT = 800;
+Camera* gCamera = nullptr;
+bool gFirstMouse = true;
+float gLastMouseX = WINDOW_WIDTH * 0.5f;
+float gLastMouseY = WINDOW_HEIGHT * 0.5f;
+bool gMouseCaptured = true;
+
+
 
 void framebufferSizeCallback(GLFWwindow*, int width, int height)
 {
     glViewport(0, 0, width, height);
 }
 
-void processInput(GLFWwindow* window)
+void mouseCallback(GLFWwindow*, double xPosition, double yPosition)
 {
-    if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
-        glfwSetWindowShouldClose(window, true);
+    const float x = static_cast<float>(xPosition);
+    const float y = static_cast<float>(yPosition);
+    if (gFirstMouse) {
+        gLastMouseX = x;
+        gLastMouseY = y;
+        gFirstMouse = false;
+    }
+    const float xOffset = x - gLastMouseX;
+    const float yOffset = gLastMouseY - y;
+    gLastMouseX = x;
+    gLastMouseY = y;
+    if (gMouseCaptured && gCamera) gCamera->processMouse(xOffset, yOffset);
 }
 
-GLuint compileShader(GLenum type, const char* source)
+void scrollCallback(GLFWwindow*, double, double yOffset)
 {
-    GLuint shader = glCreateShader(type);
-    glShaderSource(shader, 1, &source, nullptr);
-    glCompileShader(shader);
-
-    GLint success = GL_FALSE;
-    glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
-    if (!success) {
-        char infoLog[1024]{};
-        glGetShaderInfoLog(shader, sizeof(infoLog), nullptr, infoLog);
-        std::cerr << "Shader compilation failed:\n" << infoLog << '\n';
-        glDeleteShader(shader);
-        return 0;
-    }
-
-    return shader;
+    if (gCamera) gCamera->processScroll(static_cast<float>(yOffset));
 }
 
-GLuint createShaderProgram()
+void processContinuousInput(GLFWwindow* window, Camera& camera, float dt)
 {
-    constexpr const char* vertexSource = R"(
-        #version 330 core
-        layout (location = 0) in vec3 aPosition;
-        void main()
-        {
-            gl_Position = vec4(aPosition, 1.0);
-        }
-    )";
-
-    constexpr const char* fragmentSource = R"(
-        #version 330 core
-        out vec4 FragColor;
-        void main()
-        {
-            FragColor = vec4(0.20, 0.72, 0.88, 1.0);
-        }
-    )";
-
-    const GLuint vertexShader = compileShader(GL_VERTEX_SHADER, vertexSource);
-    const GLuint fragmentShader = compileShader(GL_FRAGMENT_SHADER, fragmentSource);
-    if (!vertexShader || !fragmentShader) {
-        if (vertexShader) glDeleteShader(vertexShader);
-        if (fragmentShader) glDeleteShader(fragmentShader);
-        return 0;
-    }
-
-    const GLuint program = glCreateProgram();
-    glAttachShader(program, vertexShader);
-    glAttachShader(program, fragmentShader);
-    glLinkProgram(program);
-
-    GLint success = GL_FALSE;
-    glGetProgramiv(program, GL_LINK_STATUS, &success);
-    if (!success) {
-        char infoLog[1024]{};
-        glGetProgramInfoLog(program, sizeof(infoLog), nullptr, infoLog);
-        std::cerr << "Shader program linking failed:\n" << infoLog << '\n';
-        glDeleteProgram(program);
-        glDeleteShader(vertexShader);
-        glDeleteShader(fragmentShader);
-        return 0;
-    }
-
-    glDeleteShader(vertexShader);
-    glDeleteShader(fragmentShader);
-    return program;
-}
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) camera.processKeyboard(0, dt);
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) camera.processKeyboard(1, dt);
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) camera.processKeyboard(2, dt);
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) camera.processKeyboard(3, dt);
+    if (glfwGetKey(window, GLFW_KEY_E) == GLFW_PRESS) camera.processKeyboard(4, dt);
+    if (glfwGetKey(window, GLFW_KEY_Q) == GLFW_PRESS) camera.processKeyboard(5, dt);
 }
 
+bool pressedOnce(GLFWwindow* window, int key, bool& wasDown)
+{
+    const bool isDown = glfwGetKey(window, key) == GLFW_PRESS;
+    const bool pressed = isDown && !wasDown;
+    wasDown = isDown;
+    return pressed;
+}
+}
 int main()
 {
+    // FISH CONFIGURATION
+    std::vector<FishSchool> schools(7);
+
+    schools[0].name = "Red";
+    schools[0].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_1.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_14.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_31.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_40.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_53.png"
+    };
+
+    schools[1].name = "Blue";
+    schools[1].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_3.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_50.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_2.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_18.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_21.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_23.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_24.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_27.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_28.png"
+    };
+
+    schools[2].name = "Yellow";
+    schools[2].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_22.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_25.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_29.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_32.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_37.png"
+    };
+
+    schools[3].name = "Green";
+    schools[3].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_8.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_16.png",
+        std::string(BOIDS_ASSET_DIR) + "/textures/fish_20.png"
+    };
+
+
+    // THE SAME
+    schools[4].name = "uhh";
+    schools[4].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/coastal_fish_107.png",
+    };
+    schools[4].scale = 1.3f;
+    schools[4].maxSpeed = 4.5f;
+
+    schools[5].name = "uhh2";
+    schools[5].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/coastal_fish_107.png",
+    };
+    schools[5].scale = 1.3f;
+    schools[5].maxSpeed = 4.5f;
+
+    schools[6].name = "swordfishes";
+    schools[6].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/coastal_fish_45.png",
+    };
+    schools[6].scale = 4.5f;
+    schools[6].personalSpace = 2.0f;
+    schools[6].minSpeed = 3.0f;
+    schools[6].maxSpeed = 9.0f;
+    schools[6].fearRadius = 4.5f;
+    schools[6].fearStrength = 25.0f;
+    schools[6].isPredator = true;
+
+    schools[0].count = 150; // Red
+    schools[1].count = 150; // Blue
+    schools[2].count = 100; // Yellow
+    schools[3].count = 90;  // Green
+    schools[4].count = 50;   // Uhh
+    schools[5].count = 50;   // Uhh2
+    schools[6].count = 2;   // Swordfish
+
     if (!glfwInit()) {
-        std::cerr << "Failed to initialize GLFW.\n";
+        std::cerr << "ERROR: GLFW initialization failed.\n";
         return 1;
     }
 
+    // WINDOW CONFIGURATION
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+    glfwWindowHint(GLFW_SAMPLES, 4);
 
     GLFWwindow* window = glfwCreateWindow(
-        WINDOW_WIDTH, WINDOW_HEIGHT, "Boids Aquarium - OpenGL starter", nullptr, nullptr
+        WINDOW_WIDTH,
+        WINDOW_HEIGHT,
+        "Boids Aquarium | 3D Boids",
+        nullptr,
+        nullptr
     );
 
     if (!window) {
-        std::cerr << "Failed to create GLFW window.\n";
+        std::cerr << "ERROR: GLFW could not create an OpenGL 3.3 window.\n";
         glfwTerminate();
         return 1;
     }
 
     glfwMakeContextCurrent(window);
     glfwSetFramebufferSizeCallback(window, framebufferSizeCallback);
+    glfwSetCursorPosCallback(window, mouseCallback);
+    glfwSetScrollCallback(window, scrollCallback);
+    glfwSetInputMode(window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
     glfwSwapInterval(1);
 
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
-        std::cerr << "Failed to initialize GLAD.\n";
+        std::cerr << "ERROR: GLAD initialization failed.\n";
         glfwDestroyWindow(window);
         glfwTerminate();
         return 1;
     }
 
-    std::cout << "OpenGL version: " << glGetString(GL_VERSION) << '\n';
-    std::cout << "GLSL version:   " << glGetString(GL_SHADING_LANGUAGE_VERSION) << '\n';
+    std::cout << "OpenGL: " << glGetString(GL_VERSION) << '\n';
+    std::cout << "GLSL:   " << glGetString(GL_SHADING_LANGUAGE_VERSION) << "\n\n";
 
-    const GLuint shaderProgram = createShaderProgram();
-    if (!shaderProgram) {
-        glfwDestroyWindow(window);
-        glfwTerminate();
-        return 1;
+    std::cout << "CONTROLS\n"
+              << "  Mouse       Look around\n"
+              << "  W A S D     Move camera\n"
+              << "  E / Q       Move camera up / down\n"
+              << "  Scroll      Zoom (change FOV)\n"
+              << "  M           Capture / release mouse\n"
+              << "  P           Pause / resume simulation\n"
+              << "  R           Reset fish positions\n"
+              << "  - / =       Decrease / increase fish count\n"
+              << "  ESC         Exit\n\n";
+
+    int exitCode = 0;
+
+    try {
+        {
+            Camera camera({0.0f, 0.0f, 13.5f});
+            gCamera = &camera;
+
+            // Create and configure the simulation.
+            BoidSimulation simulation(600, schools);
+
+            // The renderer loads all textures belonging to all schools.
+            FishRenderer fishRenderer(simulation.schools());
+            AquariumRenderer aquariumRenderer;
+
+            glEnable(GL_DEPTH_TEST);
+            glEnable(GL_BLEND);
+            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+            glEnable(GL_MULTISAMPLE);
+
+            bool previousP = false;
+            bool previousR = false;
+            bool previousM = false;
+            bool previousMinus = false;
+            bool previousEqual = false;
+
+            float previousTime = static_cast<float>(glfwGetTime());
+            float titleTimer = 0.0f;
+            unsigned int frames = 0;
+
+            while (!glfwWindowShouldClose(window)) {
+                const float currentTime = static_cast<float>(glfwGetTime());
+                const float deltaTime = std::min(currentTime - previousTime, 0.05f);
+                previousTime = currentTime;
+
+                titleTimer += deltaTime;
+                ++frames;
+
+                processContinuousInput(window, camera, deltaTime);
+
+                if (pressedOnce(window, GLFW_KEY_P, previousP))
+                    simulation.togglePaused();
+
+                if (pressedOnce(window, GLFW_KEY_R, previousR))
+                    simulation.reset();
+
+                if (pressedOnce(window, GLFW_KEY_M, previousM)) {
+                    gMouseCaptured = !gMouseCaptured;
+                    gFirstMouse = true;
+
+                    glfwSetInputMode(
+                        window,
+                        GLFW_CURSOR,
+                        gMouseCaptured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL
+                    );
+                }
+
+                if (pressedOnce(window, GLFW_KEY_MINUS, previousMinus)) {
+                    simulation.setCount(
+                        simulation.boids().size() > 5
+                            ? simulation.boids().size() - 5
+                            : 1
+                    );
+                }
+
+                if (pressedOnce(window, GLFW_KEY_EQUAL, previousEqual)) {
+                    simulation.setCount(
+                        std::min<std::size_t>(1000, simulation.boids().size() + 5)
+                    );
+                }
+
+                if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
+                    glfwSetWindowShouldClose(window, true);
+
+                simulation.update(deltaTime);
+
+                // RENDERING
+                int framebufferWidth = 0;
+                int framebufferHeight = 0;
+
+                glfwGetFramebufferSize(window, &framebufferWidth, &framebufferHeight);
+
+                if (framebufferHeight == 0)
+                    framebufferHeight = 1;
+
+                glViewport(0, 0, framebufferWidth, framebufferHeight);
+
+                glClearColor(0.008f, 0.035f, 0.075f, 1.0f);
+                glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+                const glm::mat4 view = camera.viewMatrix();
+
+                const glm::mat4 projection = camera.projectionMatrix(
+                    static_cast<float>(framebufferWidth) /
+                    static_cast<float>(framebufferHeight)
+                );
+
+                aquariumRenderer.draw(view, projection);
+
+                // Draw fish using their individual textures.
+                fishRenderer.draw(
+                    simulation.boids(),
+                    simulation.schools(),
+                    view,
+                    projection,
+                    camera.right(),
+                    camera.up()
+                );
+
+                // UPDATE WINDOW TITLE
+                if (titleTimer >= 0.5f) {
+                    const int fps = static_cast<int>(frames / titleTimer);
+
+                    const std::string state =
+                        simulation.paused() ? "PAUSED" : "RUNNING";
+
+                    const std::string title =
+                        "Boids Aquarium | " + state + " | " +
+                        std::to_string(simulation.boids().size()) +
+                        " fish | " + std::to_string(fps) + " FPS";
+
+                    glfwSetWindowTitle(window, title.c_str());
+
+                    titleTimer = 0.0f;
+                    frames = 0;
+                }
+
+                glfwSwapBuffers(window);
+                glfwPollEvents();
+            }
+
+            gCamera = nullptr;
+        }
     }
-
-    // A single triangle: our first check that the OpenGL rendering pipeline works.
-    constexpr float vertices[] = {
-         0.0f,  0.65f, 0.0f,
-        -0.60f, -0.45f, 0.0f,
-         0.60f, -0.45f, 0.0f
-    };
-
-    GLuint VAO = 0;
-    GLuint VBO = 0;
-    glGenVertexArrays(1, &VAO);
-    glGenBuffers(1, &VBO);
-
-    glBindVertexArray(VAO);
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), nullptr);
-    glEnableVertexAttribArray(0);
-    glBindBuffer(GL_ARRAY_BUFFER, 0);
-    glBindVertexArray(0);
-
-    while (!glfwWindowShouldClose(window)) {
-        processInput(window);
-
-        glClearColor(0.025f, 0.055f, 0.10f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
-
-        glUseProgram(shaderProgram);
-        glBindVertexArray(VAO);
-        glDrawArrays(GL_TRIANGLES, 0, 3);
-
-        glfwSwapBuffers(window);
-        glfwPollEvents();
+    catch (const std::exception& exception) {
+        std::cerr << "FATAL: " << exception.what() << '\n';
+        exitCode = 1;
     }
-
-    glDeleteVertexArrays(1, &VAO);
-    glDeleteBuffers(1, &VBO);
-    glDeleteProgram(shaderProgram);
 
     glfwDestroyWindow(window);
     glfwTerminate();
-    return 0;
+
+    return exitCode;
 }

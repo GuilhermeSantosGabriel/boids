@@ -3,15 +3,15 @@
 
 # compile C with /usr/bin/cc
 # compile CXX with /usr/bin/c++
-C_DEFINES = 
+C_DEFINES = -DBOIDS_ASSET_DIR=\"/home/gui/Documents/boids/opengl/assets\"
 
-C_INCLUDES = -I/home/gui/Documents/boids/opengl/includes -I/home/gui/Documents/boids/opengl/stb_image
+C_INCLUDES = -I/home/gui/Documents/boids/opengl/include -I/home/gui/Documents/boids/opengl/includes
 
 C_FLAGS = -g -std=gnu99
 
-CXX_DEFINES = 
+CXX_DEFINES = -DBOIDS_ASSET_DIR=\"/home/gui/Documents/boids/opengl/assets\"
 
-CXX_INCLUDES = -I/home/gui/Documents/boids/opengl/includes -I/home/gui/Documents/boids/opengl/stb_image
+CXX_INCLUDES = -I/home/gui/Documents/boids/opengl/include -I/home/gui/Documents/boids/opengl/includes
 
-CXX_FLAGS = -g -std=c++17
+CXX_FLAGS = -g -Wall -Wextra -Wpedantic -std=c++17
 

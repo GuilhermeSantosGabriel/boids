@@ -97,22 +97,118 @@ CMakeFiles/boids-aquarium.dir/src/glad.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling C source to assembly CMakeFiles/boids-aquarium.dir/src/glad.c.s"
 	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/gui/Documents/boids/opengl/src/glad.c -o CMakeFiles/boids-aquarium.dir/src/glad.c.s
 
+CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o: CMakeFiles/boids-aquarium.dir/flags.make
+CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o: ../src/Shader.cpp
+CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o: CMakeFiles/boids-aquarium.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o -MF CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o.d -o CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o -c /home/gui/Documents/boids/opengl/src/Shader.cpp
+
+CMakeFiles/boids-aquarium.dir/src/Shader.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/boids-aquarium.dir/src/Shader.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gui/Documents/boids/opengl/src/Shader.cpp > CMakeFiles/boids-aquarium.dir/src/Shader.cpp.i
+
+CMakeFiles/boids-aquarium.dir/src/Shader.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/boids-aquarium.dir/src/Shader.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gui/Documents/boids/opengl/src/Shader.cpp -o CMakeFiles/boids-aquarium.dir/src/Shader.cpp.s
+
+CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o: CMakeFiles/boids-aquarium.dir/flags.make
+CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o: ../src/Camera.cpp
+CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o: CMakeFiles/boids-aquarium.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o -MF CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o.d -o CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o -c /home/gui/Documents/boids/opengl/src/Camera.cpp
+
+CMakeFiles/boids-aquarium.dir/src/Camera.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/boids-aquarium.dir/src/Camera.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gui/Documents/boids/opengl/src/Camera.cpp > CMakeFiles/boids-aquarium.dir/src/Camera.cpp.i
+
+CMakeFiles/boids-aquarium.dir/src/Camera.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/boids-aquarium.dir/src/Camera.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gui/Documents/boids/opengl/src/Camera.cpp -o CMakeFiles/boids-aquarium.dir/src/Camera.cpp.s
+
+CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o: CMakeFiles/boids-aquarium.dir/flags.make
+CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o: ../src/BoidSimulation.cpp
+CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o: CMakeFiles/boids-aquarium.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o -MF CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o.d -o CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o -c /home/gui/Documents/boids/opengl/src/BoidSimulation.cpp
+
+CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gui/Documents/boids/opengl/src/BoidSimulation.cpp > CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.i
+
+CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gui/Documents/boids/opengl/src/BoidSimulation.cpp -o CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.s
+
+CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o: CMakeFiles/boids-aquarium.dir/flags.make
+CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o: ../src/FishRenderer.cpp
+CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o: CMakeFiles/boids-aquarium.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o -MF CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o.d -o CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o -c /home/gui/Documents/boids/opengl/src/FishRenderer.cpp
+
+CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gui/Documents/boids/opengl/src/FishRenderer.cpp > CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.i
+
+CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gui/Documents/boids/opengl/src/FishRenderer.cpp -o CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.s
+
+CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o: CMakeFiles/boids-aquarium.dir/flags.make
+CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o: ../src/AquariumRenderer.cpp
+CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o: CMakeFiles/boids-aquarium.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o -MF CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o.d -o CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o -c /home/gui/Documents/boids/opengl/src/AquariumRenderer.cpp
+
+CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gui/Documents/boids/opengl/src/AquariumRenderer.cpp > CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.i
+
+CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gui/Documents/boids/opengl/src/AquariumRenderer.cpp -o CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.s
+
+CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o: CMakeFiles/boids-aquarium.dir/flags.make
+CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o: ../src/stb_image.cpp
+CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o: CMakeFiles/boids-aquarium.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o -MF CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o.d -o CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o -c /home/gui/Documents/boids/opengl/src/stb_image.cpp
+
+CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/gui/Documents/boids/opengl/src/stb_image.cpp > CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.i
+
+CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/gui/Documents/boids/opengl/src/stb_image.cpp -o CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.s
+
 # Object files for target boids-aquarium
 boids__aquarium_OBJECTS = \
 "CMakeFiles/boids-aquarium.dir/src/main.cpp.o" \
-"CMakeFiles/boids-aquarium.dir/src/glad.c.o"
+"CMakeFiles/boids-aquarium.dir/src/glad.c.o" \
+"CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o" \
+"CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o" \
+"CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o" \
+"CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o" \
+"CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o" \
+"CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o"
 
 # External object files for target boids-aquarium
 boids__aquarium_EXTERNAL_OBJECTS =
 
 boids-aquarium: CMakeFiles/boids-aquarium.dir/src/main.cpp.o
 boids-aquarium: CMakeFiles/boids-aquarium.dir/src/glad.c.o
+boids-aquarium: CMakeFiles/boids-aquarium.dir/src/Shader.cpp.o
+boids-aquarium: CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o
+boids-aquarium: CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o
+boids-aquarium: CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o
+boids-aquarium: CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o
+boids-aquarium: CMakeFiles/boids-aquarium.dir/src/stb_image.cpp.o
 boids-aquarium: CMakeFiles/boids-aquarium.dir/build.make
 boids-aquarium: /usr/lib/x86_64-linux-gnu/libglfw.so.3.3
 boids-aquarium: /usr/lib/x86_64-linux-gnu/libGLX.so
 boids-aquarium: /usr/lib/x86_64-linux-gnu/libOpenGL.so
 boids-aquarium: CMakeFiles/boids-aquarium.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX executable boids-aquarium"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/gui/Documents/boids/opengl/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable boids-aquarium"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/boids-aquarium.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
