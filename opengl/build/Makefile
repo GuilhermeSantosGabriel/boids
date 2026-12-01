@@ -153,6 +153,30 @@ src/AquariumRenderer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.s
 .PHONY : src/AquariumRenderer.cpp.s
 
+src/BackgroundRenderer.o: src/BackgroundRenderer.cpp.o
+.PHONY : src/BackgroundRenderer.o
+
+# target to build an object file
+src/BackgroundRenderer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.o
+.PHONY : src/BackgroundRenderer.cpp.o
+
+src/BackgroundRenderer.i: src/BackgroundRenderer.cpp.i
+.PHONY : src/BackgroundRenderer.i
+
+# target to preprocess a source file
+src/BackgroundRenderer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.i
+.PHONY : src/BackgroundRenderer.cpp.i
+
+src/BackgroundRenderer.s: src/BackgroundRenderer.cpp.s
+.PHONY : src/BackgroundRenderer.s
+
+# target to generate assembly for a file
+src/BackgroundRenderer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/boids-aquarium.dir/build.make CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.s
+.PHONY : src/BackgroundRenderer.cpp.s
+
 src/BoidSimulation.o: src/BoidSimulation.cpp.o
 .PHONY : src/BoidSimulation.o
 
@@ -333,6 +357,9 @@ help:
 	@echo "... src/AquariumRenderer.o"
 	@echo "... src/AquariumRenderer.i"
 	@echo "... src/AquariumRenderer.s"
+	@echo "... src/BackgroundRenderer.o"
+	@echo "... src/BackgroundRenderer.i"
+	@echo "... src/BackgroundRenderer.s"
 	@echo "... src/BoidSimulation.o"
 	@echo "... src/BoidSimulation.i"
 	@echo "... src/BoidSimulation.s"

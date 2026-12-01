@@ -6,6 +6,7 @@
 #include "BoidSimulation.hpp"
 #include "Camera.hpp"
 #include "FishRenderer.hpp"
+#include "BackgroundRenderer.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -70,7 +71,7 @@ bool pressedOnce(GLFWwindow* window, int key, bool& wasDown)
 int main()
 {
     // FISH CONFIGURATION
-    std::vector<FishSchool> schools(7);
+    std::vector<FishSchool> schools(8);
 
     schools[0].name = "Red";
     schools[0].textures = {
@@ -138,6 +139,18 @@ int main()
     schools[6].fearStrength = 25.0f;
     schools[6].isPredator = true;
 
+    schools[7].name = "sharks";
+    schools[7].textures = {
+        std::string(BOIDS_ASSET_DIR) + "/textures/coastal_fish_68.png",
+    };
+    schools[7].scale = 4.5f;
+    schools[7].personalSpace = 2.0f;
+    schools[7].minSpeed = 3.0f;
+    schools[7].maxSpeed = 6.0f;
+    schools[7].fearRadius = 5.5f;
+    schools[7].fearStrength = 25.0f;
+    schools[7].isPredator = true;
+
     schools[0].count = 150; // Red
     schools[1].count = 150; // Blue
     schools[2].count = 100; // Yellow
@@ -145,6 +158,7 @@ int main()
     schools[4].count = 50;   // Uhh
     schools[5].count = 50;   // Uhh2
     schools[6].count = 2;   // Swordfish
+    schools[7].count = 2;   // Shark
 
     if (!glfwInit()) {
         std::cerr << "ERROR: GLFW initialization failed.\n";
@@ -211,6 +225,7 @@ int main()
             BoidSimulation simulation(600, schools);
 
             // The renderer loads all textures belonging to all schools.
+            BackgroundRenderer backgroundRenderer;
             FishRenderer fishRenderer(simulation.schools());
             AquariumRenderer aquariumRenderer;
 
@@ -286,8 +301,9 @@ int main()
 
                 glViewport(0, 0, framebufferWidth, framebufferHeight);
 
-                glClearColor(0.008f, 0.035f, 0.075f, 1.0f);
                 glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+                backgroundRenderer.draw(static_cast<float>(glfwGetTime()));
 
                 const glm::mat4 view = camera.viewMatrix();
 

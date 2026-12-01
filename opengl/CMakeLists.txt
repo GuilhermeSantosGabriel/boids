@@ -18,6 +18,7 @@ add_executable(boids-aquarium
     src/BoidSimulation.cpp
     src/FishRenderer.cpp
     src/AquariumRenderer.cpp
+    src/BackgroundRenderer.cpp
     src/stb_image.cpp
 )
 

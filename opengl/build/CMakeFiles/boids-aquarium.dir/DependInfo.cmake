@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/gui/Documents/boids/opengl/src/glad.c" "CMakeFiles/boids-aquarium.dir/src/glad.c.o" "gcc" "CMakeFiles/boids-aquarium.dir/src/glad.c.o.d"
   "/home/gui/Documents/boids/opengl/src/AquariumRenderer.cpp" "CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o" "gcc" "CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o.d"
+  "/home/gui/Documents/boids/opengl/src/BackgroundRenderer.cpp" "CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.o" "gcc" "CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.o.d"
   "/home/gui/Documents/boids/opengl/src/BoidSimulation.cpp" "CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o" "gcc" "CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o.d"
   "/home/gui/Documents/boids/opengl/src/Camera.cpp" "CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o" "gcc" "CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o.d"
   "/home/gui/Documents/boids/opengl/src/FishRenderer.cpp" "CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o" "gcc" "CMakeFiles/boids-aquarium.dir/src/FishRenderer.cpp.o.d"

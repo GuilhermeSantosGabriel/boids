@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o"
   "CMakeFiles/boids-aquarium.dir/src/AquariumRenderer.cpp.o.d"
+  "CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.o"
+  "CMakeFiles/boids-aquarium.dir/src/BackgroundRenderer.cpp.o.d"
   "CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o"
   "CMakeFiles/boids-aquarium.dir/src/BoidSimulation.cpp.o.d"
   "CMakeFiles/boids-aquarium.dir/src/Camera.cpp.o"

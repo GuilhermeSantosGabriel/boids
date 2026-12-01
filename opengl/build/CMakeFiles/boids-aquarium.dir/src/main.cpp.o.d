@@ -411,6 +411,7 @@ CMakeFiles/boids-aquarium.dir/src/main.cpp.o: \
  /usr/include/c++/11/bits/vector.tcc \
  /home/gui/Documents/boids/opengl/include/Camera.hpp \
  /home/gui/Documents/boids/opengl/include/FishRenderer.hpp \
+ /home/gui/Documents/boids/opengl/include/BackgroundRenderer.hpp \
  /usr/include/c++/11/algorithm /usr/include/c++/11/utility \
  /usr/include/c++/11/bits/stl_relops.h \
  /usr/include/c++/11/bits/stl_algo.h \
